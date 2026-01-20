@@ -1,0 +1,201 @@
+# minecraft-server<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snahouli5 SMP | Official Access</title>
+    <style>
+        /* Moving Background Setup */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #000;
+        }
+
+        .bg-image {
+            width: 110%;
+            height: 110%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.alphacoders.com/132/1326922.png'); /* 4K Minecraft Landscape */
+            background-size: cover;
+            background-position: center;
+            /* The "Moving" Animation */
+            animation: moveBackground 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, -2%); }
+        }
+
+        /* UI Styling */
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { 
+            color: #55ff55; 
+            text-shadow: 0 4px 10px rgba(85, 255, 85, 0.3); 
+            margin-bottom: 25px; 
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.5);
+            color: #55ff55;
+            font-size: 1.2rem;
+            text-align: center;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #55ff55; background: rgba(0,0,0,0.7); }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn-green { background: #55ff55; color: #000; }
+        .btn-green:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(85, 255, 85, 0.4); }
+
+        .btn-minecraft { 
+            background: #00aaaa; 
+            color: white; 
+            margin-top: 20px;
+            border-bottom: 4px solid #007c7c;
+        }
+        
+        .btn-minecraft:active { border-bottom: none; transform: translateY(4px); }
+
+        .hidden { display: none; }
+
+        .copy-box {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px dashed rgba(85, 255, 85, 0.5);
+            cursor: pointer;
+        }
+
+        .status-msg { color: #55ff55; font-size: 0.85rem; margin-top: 10px; font-weight: bold; }
+        .footer-note { font-size: 0.7rem; color: #999; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="bg-image"></div>
+    </div>
+
+    <div class="wrapper">
+        <div id="login-tab" class="card">
+            <h1>Welcome to<br>Snahouli5 SMP</h1>
+            <input type="number" id="passInput" placeholder="Enter Password" inputmode="numeric">
+            <button class="btn btn-green" onclick="verifyPassword()">Unlock Server</button>
+            <p style="font-size: 0.8rem; color: #777; margin-top: 12px;">Hint: The code is 50805</p>
+        </div>
+
+        <div id="success-tab" class="card hidden">
+            <h1>Access Granted!</h1>
+            
+            <div class="copy-box" onclick="copyToClipboard()">
+                <div style="color: #55ff55; font-weight: bold; font-size: 1.1rem;">snahouli5smp.aternos.me</div>
+                <div style="font-size: 0.9rem; color: #aaa;">Port: 50805</div>
+                <div style="font-size: 0.7rem; color: #55ff55; margin-top: 5px;">(Tap to copy)</div>
+            </div>
+
+            <a href="minecraft://?addServer=snahouli5%20smp|snahouli5smp.aternos.me:50805" class="btn btn-minecraft" onclick="copyToClipboard()">
+                OPEN MINECRAFT
+            </a>
+
+            <div id="msg" class="status-msg"></div>
+
+            <p class="footer-note">
+                If the server isn't added automatically, use the "Add Server" button in Minecraft and paste the IP.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function verifyPassword() {
+            const input = document.getElementById('passInput').value;
+            if (input === "50805") {
+                document.getElementById('login-tab').classList.add('hidden');
+                document.getElementById('success-tab').classList.remove('hidden');
+                copyToClipboard(); 
+            } else {
+                alert("Incorrect Password!");
+                document.getElementById('passInput').value = "";
+            }
+        }
+
+        function copyToClipboard() {
+            const serverInfo = "snahouli5smp.aternos.me:50805";
+            navigator.clipboard.writeText(serverInfo).then(() => {
+                const status = document.getElementById('msg');
+                status.innerText = "IP & Port Copied!";
+                setTimeout(() => { status.innerText = ""; }, 3000);
+            });
+        }
+
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') { verifyPassword(); }
+        });
+    </script>
+</body>
+</html>
